@@ -1,0 +1,49 @@
+-- Database: psb_sekolah
+
+CREATE DATABASE IF NOT EXISTS psb_sekolah;
+USE psb_sekolah;
+
+-- Tabel Pendaftar
+CREATE TABLE pendaftar (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    no_pendaftaran VARCHAR(20) UNIQUE NOT NULL,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    tempat_lahir VARCHAR(50) NOT NULL,
+    tanggal_lahir DATE NOT NULL,
+    jenis_kelamin ENUM('L', 'P') NOT NULL,
+    alamat TEXT NOT NULL,
+    no_hp VARCHAR(15) NOT NULL,
+    asal_sekolah VARCHAR(100) NOT NULL,
+    tanggal_daftar TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabel Ujian
+CREATE TABLE ujian (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_pendaftar INT NOT NULL,
+    matematika INT DEFAULT 0,
+    bahasa_indonesia INT DEFAULT 0,
+    bahasa_inggris INT DEFAULT 0,
+    ipa INT DEFAULT 0,
+    total_nilai INT DEFAULT 0,
+    status_ujian ENUM('belum', 'sudah') DEFAULT 'belum',
+    tanggal_ujian TIMESTAMP NULL,
+    FOREIGN KEY (id_pendaftar) REFERENCES pendaftar(id) ON DELETE CASCADE
+);
+
+-- Tabel Hasil
+CREATE TABLE hasil (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_pendaftar INT NOT NULL,
+    total_nilai INT NOT NULL,
+    status ENUM('Diterima', 'Tidak Diterima') NOT NULL,
+    keterangan TEXT,
+    tanggal_pengumuman TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_pendaftar) REFERENCES pendaftar(id) ON DELETE CASCADE
+);
+
+-- Insert sample data
+INSERT INTO pendaftar (no_pendaftaran, nama_lengkap, tempat_lahir, tanggal_lahir, jenis_kelamin, alamat, no_hp, asal_sekolah) 
+VALUES 
+('PSB2025001', 'Ahmad Fauzi', 'Jakarta', '2010-05-15', 'L', 'Jl. Merdeka No. 10, Jakarta', '081234567890', 'SMP Negeri 1 Jakarta'),
+('PSB2025002', 'Siti Nurhaliza', 'Bandung', '2010-08-20', 'P', 'Jl. Sudirman No. 25, Bandung', '081234567891', 'SMP Negeri 2 Bandung');
